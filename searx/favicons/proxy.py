@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Implementations for a favicon proxy"""
 
-
 from typing import Callable
 
 import importlib
@@ -70,7 +69,7 @@ class FaviconProxyConfig(msgspec.Struct):
         ``name``.  If no resolver is registered for the ``name``, ``None`` is
         returned.
         """
-        fqn = self.resolver_map.get(name)
+        fqn = self.resolver_map.get(name)  # pylint: disable=no-member
         if fqn is None:
             return None
         mod_name, _, func_name = fqn.rpartition('.')
