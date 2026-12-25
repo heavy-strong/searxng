@@ -15,6 +15,7 @@ from searx.utils import (
     eval_xpath_list,
     eval_xpath,
     extract_text,
+    get_embedded_stream_url,
     html_to_text,
     parse_duration_string,
     js_obj_str_to_python,
@@ -141,10 +142,10 @@ def parse_images(data):
     match = None
     var_match = re.search(r'var\s+imageSearchTabData\s*=\s*', data)
     if var_match:
-        match = data[var_match.end() :].split('</script>', 1)[0].strip().rstrip(';')
+        match = data[var_match.end() :].split('</script>', 1)[0]
 
     if match:
-        json = js_obj_str_to_python(match.strip())
+        json = js_obj_str_to_python(match.strip().rstrip(';'))
         items = json.get('content', {}).get('items', [])
 
         for item in items:
@@ -287,7 +288,8 @@ def parse_videos(data):
             "length": length,
         }
 
-        iframe_src = _youtube_embed_url(url)
+        # LegacyResult does not derive embed URLs by itself, unlike the Video type
+        iframe_src = _youtube_embed_url(url) or get_embedded_stream_url(url)
         if iframe_src:
             result["iframe_src"] = iframe_src
 

@@ -17,7 +17,6 @@ from searx.result_types import EngineResults
 from searx.extended_types import SXNG_Response
 from searx import weather
 
-
 about = {
     "website": 'https://duckduckgo.com/',
     "wikidata_id": 'Q12805',
@@ -79,7 +78,7 @@ def _weather_data(location: weather.GeoLocation, data: dict[str, t.Any]):
         condition=WEATHERKIT_TO_CONDITION[data["conditionCode"]],
         feels_like=weather.Temperature(val=data['temperatureApparent'], unit="°C"),
         wind_from=weather.Compass(data["windDirection"]),
-        wind_speed=weather.WindSpeed(val=data["windSpeed"], unit="mi/h"),
+        wind_speed=weather.WindSpeed(val=data["windSpeed"], unit="mph"),
         pressure=weather.Pressure(val=data["pressure"], unit="hPa"),
         humidity=weather.RelativeHumidity(data["humidity"] * 100),
         cloud_cover=data["cloudCover"] * 100,
@@ -119,7 +118,7 @@ def response(resp: SXNG_Response):
         latitude=metadata.get("latitude"),
         longitude=metadata.get("longitude"),
         elevation=0,
-        country_code=metadata.get("language").split("-")[-1],
+        country_code=metadata.get("language", "").split("-")[-1],
         timezone=json_data.get("location"),
     )
 
