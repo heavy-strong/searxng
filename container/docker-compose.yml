@@ -15,6 +15,8 @@ services:
       # The image ships unchecked-hash .pyc files, which would shadow the
       # bind-mounted engine sources below. Point the bytecode cache elsewhere.
       PYTHONPYCACHEPREFIX: /tmp/pycache
+      # Stop here without a key: SearXNG itself accepts an empty one.
+      SEARXNG_SECRET: "${SEARXNG_SECRET:?set it in container/.env. Make a new key with: openssl rand -hex 32}"
     volumes:
       - ./core-config/:/etc/searxng/:Z
       - core-data:/var/cache/searxng/
